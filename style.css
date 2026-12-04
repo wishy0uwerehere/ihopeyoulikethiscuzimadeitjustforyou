@@ -1,0 +1,408 @@
+/* --- 1. YOUR DEFAULT WATER PALETTE --- */
+:root {
+  --bg-color: #d8d0c0;                  /* Warm sand/stone background */
+  --surface-color: rgba(240, 240, 232, 0.85); /* #f0f0e8 frosted glass */
+  --primary: #788088;                   /* Slate blue-grey */
+  --primary-hover: #5e666e;
+  --accent: #98a098;                    /* Muted sage-grey */
+  --text-main: #2a2e33;                 /* Deep charcoal for readability */
+  --text-muted: #5a6065;
+  --border-color: rgba(120, 128, 136, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s ease;
+}
+
+/* --- 2. TOP HEADER & "CHANGE THEME" BUTTON --- */
+header {
+  width: 100%;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+#themeButton {
+  background-color: var(--surface-color);
+  backdrop-filter: blur(8px);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+#themeButton:hover {
+  background-color: #f0f0e8;
+  transform: translateY(-1px);
+}
+
+/* --- 3. MAIN CENTERED LAYOUT --- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* --- 4. WELCOME SECTION --- */
+.welcome {
+  margin-bottom: 35px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  background: var(--surface-color);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  width: 100%;
+  max-width: 540px;
+}
+
+.welcome h1 {
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+#date {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.welcome .subtitle {
+  font-size: 1rem;
+  color: var(--primary);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* --- 5. GOOGLE-STYLE SEARCH BAR --- */
+.search {
+  display: flex;
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--surface-color);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  padding: 6px 6px 6px 20px;
+  margin-bottom: 40px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.search:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 8px 25px rgba(120, 128, 136, 0.2);
+}
+
+#searchInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--text-main);
+  outline: none;
+}
+
+#searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.search button {
+  background-color: var(--primary);
+  color: #f0f0e8;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* --- 6. YOUR SHORTCUTS GRID --- */
+.section-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: 45px;
+}
+
+.shortcut {
+  background-color: var(--surface-color);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main); /* This ensures text uses your main theme color */
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.shortcut:hover {
+  transform: translateY(-4px);
+  background-color: var(--surface-color); /* Keeps your surface color consistent on hover */
+  color: var(--text-main); /* Keeps text visible */
+  border-color: var(--primary);
+}
+
+.shortcut span {
+  font-size: 1.6rem;
+  background-color: rgba(152, 160, 152, 0.25); 
+  width: 50px;
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+  text-indent: 1px; 
+  padding-bottom: 2px;
+}
+
+.shortcut:hover {
+  transform: translateY(-4px);
+  background-color: var(--surface-color);
+  color: var(--text-main);
+  border-color: var(--primary);
+}
+
+.shortcut:hover span {
+  background-color: var(--accent);
+}
+
+/* --- 7. FOOTER --- */
+.footer {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: auto;
+  padding-bottom: 10px;
+}
+
+/* --- 8. MOBILE RESPONSIVENESS --- */
+@media (max-width: 480px) {
+  .shortcuts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .welcome h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* --- 9. DARK THEME OVERRIDES --- */
+body.dark {
+  --bg-color: #181a1c;
+  --surface-color: rgba(34, 38, 42, 0.88);
+  --primary: #8fa3b0;
+  --primary-hover: #a7bac7;
+  --accent: #6c7a72;
+  --text-main: #f0f0e8;
+  --text-muted: #a0a8b0;
+  --border-color: rgba(240, 240, 232, 0.12);
+}
+
+/* --- 10. VIEW SWITCHING & TALK SECTION --- */
+.hidden {
+  display: none !important;
+}
+
+#homeView {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#talkView {
+  width: 100%;
+  max-width: 540px;
+}
+
+.talk-card {
+  background-color: var(--surface-color);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  padding: 35px 28px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.talk-card h2 {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.feeling-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.feeling-btn {
+  background-color: rgba(152, 160, 152, 0.25);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 16px 14px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.feeling-btn:hover {
+  background-color: var(--primary);
+  color: #f0f0e8;
+  transform: translateY(-2px);
+}
+
+#ventInput {
+  width: 100%;
+  height: 140px;
+  margin: 20px 0 15px;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.7);
+  color: var(--text-main);
+  font-size: 1rem;
+  resize: none;
+  outline: none;
+}
+
+body.dark #ventInput {
+  background-color: rgba(20, 22, 24, 0.75);
+}
+
+#ventInput:focus {
+  border-color: var(--primary);
+}
+
+.primary-btn {
+  width: 100%;
+  background-color: var(--primary);
+  color: #f0f0e8;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.primary-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.comfort-box {
+  background-color: rgba(152, 160, 152, 0.2);
+  border-left: 4px solid var(--primary);
+  padding: 18px;
+  border-radius: 12px;
+  margin: 20px 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.back-btn {
+  margin-top: 20px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  color: var(--text-main);
+  text-decoration: underline;
+}
+
+/* Better textarea appearance */
+#ventInput {
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+/* Subtle button interactions */
+button:active {
+    transform: scale(0.97);
+}
+
+/* Better dark theme textarea */
+body.dark #ventInput {
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+/* Prevent long messages from overflowing */
+.comfort-box {
+    overflow-wrap: anywhere;
+}
+
+/* Stick with main feeling button */
+
+.stick-btn {
+    width: 100%;
+    margin-top: 10px;
+}

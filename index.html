@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CWG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <button id="themeButton">Dark theme</button>
+    </header>
+
+    <main>
+
+        <!-- VIEW 1: HOMEPAGE -->
+
+        <div id="homeView">
+
+            <section class="welcome">
+                <h1>Welcome, <span id="username">Connor W. Goldsmith</span>.</h1>
+                <p id="date"></p>
+                <p class="subtitle" id="dailyMessage"></p>
+            </section>
+
+            <form id="searchForm" class="search">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search the internet..."
+                    autocomplete="off"
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+
+            <p class="section-title">Your shortcuts</p>
+
+            <section class="shortcuts">
+
+                <button class="shortcut" data-page="Talk">
+                    <span>💬</span>
+                    How do you feel?
+                </button>
+
+                <button class="shortcut" data-page="Interests">
+                    <span>🪝</span>
+                    Interests
+                </button>
+
+                <button class="shortcut" data-page="Games">
+                    <span>🎮</span>
+                    Games
+                </button>
+
+                <button class="shortcut" data-page="Write">
+                    <span>✏️</span>
+                    Write
+                </button>
+
+                <button class="shortcut" data-page="Music">
+                    <span>🎧</span>
+                    Music
+                </button>
+
+                <button class="shortcut" data-page="Remember">
+                    <span>⭐</span>
+                    Remember
+                </button>
+
+            </section>
+
+        </div>
+
+
+        <!-- VIEW 2: TALK SECTION -->
+
+        <div id="talkView" class="hidden">
+
+            <div class="talk-card">
+
+                <!-- STEP 1: MAIN FEELINGS -->
+
+                <div id="step1Feelings">
+
+                    <h2>How are you feeling right now?</h2>
+
+                    <p class="subtitle">
+                        Pick one
+                    </p>
+
+                    <div class="feeling-grid">
+
+                        <button class="feeling-btn" data-feeling="happy">Happy</button>
+
+                        <button class="feeling-btn" data-feeling="surprised">Surprised</button>
+
+                        <button class="feeling-btn" data-feeling="sad">Sad</button>
+
+                        <button class="feeling-btn" data-feeling="disgust">Disgust</button>
+
+                        <button class="feeling-btn" data-feeling="angry">Angry</button>
+
+                        <button class="feeling-btn" data-feeling="fear">Fear</button>
+
+                        <button class="feeling-btn" data-feeling="trust">Trust</button>
+
+                        <button class="feeling-btn" data-feeling="anticipation">Anticipation</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STEP 2: SUB-FEELINGS -->
+
+                <div id="step2SubFeelings" class="hidden">
+
+                    <h2 id="subFeelingTitle">More specifically...</h2>
+
+                    <p class="subtitle">
+                        Or just stick with the main one.
+                    </p>
+
+                    <div class="feeling-grid" id="subFeelingGrid"></div>
+
+                    <button
+    id="stickMainFeelingBtn"
+    class="feeling-btn stick-btn"
+>
+    Stick with main feeling
+</button>
+                </div>
+
+
+                <!-- STEP 3: VENTING -->
+
+                <div id="step3Vent" class="hidden">
+
+                    <h2 id="ventPrompt">Why do you feel sad?</h2>
+
+                    <p class="subtitle">
+                        Write whatever you want.
+                    </p>
+
+                    <textarea
+                        id="ventInput"
+                        placeholder="Type what's on your mind..."
+                    ></textarea>
+
+                    <button id="sendVentBtn" class="primary-btn">
+                        Send
+                    </button>
+
+                </div>
+
+
+                <!-- STEP 4: RESPONSE -->
+
+                <div id="step4Response" class="hidden">
+
+                    <h2>I hear you.</h2>
+
+                    <p id="comfortReply" class="comfort-box"></p>
+
+                    <button id="resetTalkBtn" class="primary-btn">
+                        Talk about something else
+                    </button>
+
+                </div>
+
+
+                <!-- BACK BUTTON -->
+
+                <button id="backHomeBtn" class="back-btn">
+                    ← Back to Home
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <p class="footer">"VALENTINO" by 24kGoldn</p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
