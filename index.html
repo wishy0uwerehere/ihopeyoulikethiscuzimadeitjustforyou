@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,17 +8,136 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="auth-locked">
 
     <header>
-        <button id="themeButton">Dark theme</button>
+        <button id="themeButton">
+            <span class="theme-icon">☾</span>
+            <span id="themeLabel">Dark theme</span>
+        </button>
     </header>
 
     <main>
 
-        <!-- VIEW 1: HOMEPAGE -->
+        <!-- PROFILE SETUP / RESTORE -->
 
-        <div id="homeView">
+        <div id="authView" class="view">
+
+            <div class="talk-card auth-card">
+
+                <div id="setupPanel">
+                    <h2>Create your profile</h2>
+                    <p class="subtitle">Who are you?</p>
+
+                    <form id="signupForm" class="auth-form">
+
+                        <label for="signupDisplayName">Display name</label>
+                        <input
+                            id="signupDisplayName"
+                            type="text"
+                            maxlength="40"
+                            placeholder="What should we call you?"
+                            required
+                        >
+
+                        <label for="signupUsername">Username</label>
+                        <input
+                            id="signupUsername"
+                            type="text"
+                            minlength="3"
+                            maxlength="24"
+                            pattern="[a-zA-Z0-9_]+"
+                            placeholder="Choose a username"
+                            required
+                        >
+
+                        <label for="signupInviteCode">Invitation code</label>
+                        <input
+                            id="signupInviteCode"
+                            type="password"
+                            placeholder="Enter your invitation code"
+                            required
+                        >
+
+                        <p class="auth-hint">
+                            Usernames can contain letters, numbers, and underscores.
+                        </p>
+
+                        <p id="signupError" class="auth-error" role="alert"></p>
+
+                        <button type="submit" class="primary-btn" id="signupButton">
+                            Create profile
+                        </button>
+                    </form>
+
+                    <button type="button" class="back-btn" id="showRestoreBtn">
+                        Already have a profile? Restore it
+                    </button>
+                </div>
+
+
+                <div id="restorePanel" class="hidden">
+                    <h2>Welcome back</h2>
+                    <p class="subtitle">
+                        Enter your recovery code to restore your profile.
+                    </p>
+
+                    <form id="restoreForm" class="auth-form">
+
+                        <label for="recoveryCodeInput">Recovery code</label>
+                        <input
+                            id="recoveryCodeInput"
+                            type="password"
+                            autocomplete="off"
+                            placeholder="Paste your recovery code"
+                            required
+                        >
+
+                        <p id="restoreError" class="auth-error" role="alert"></p>
+
+                        <button type="submit" class="primary-btn" id="restoreButton">
+                            Restore profile
+                        </button>
+                    </form>
+
+                    <button type="button" class="back-btn" id="showSetupBtn">
+                        ← Back to profile creation
+                    </button>
+                </div>
+
+
+                <div id="recoveryPanel" class="hidden">
+                    <h2>Your recovery code</h2>
+
+                    <p class="subtitle">
+                        Keep this somewhere safe. You'll need it if you want to
+                        restore your profile on another device.
+                    </p>
+
+                    <div class="recovery-code-box">
+                        <code id="recoveryCodeDisplay"></code>
+                    </div>
+
+                    <button type="button" class="primary-btn" id="copyRecoveryBtn">
+                        Copy recovery code
+                    </button>
+
+                    <p class="auth-hint">
+                        This code gives access to your profile. Don't share it.
+                    </p>
+
+                    <button type="button" class="primary-btn" id="finishSetupBtn">
+                        I've saved my code — continue
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- HOMEPAGE -->
+
+        <div id="homeView" class="view">
 
             <section class="welcome">
                 <h1>Welcome, <span id="username">Connor W. Goldsmith</span>.</h1>
@@ -26,16 +146,13 @@
             </section>
 
             <form id="searchForm" class="search">
-
                 <input
                     type="text"
                     id="searchInput"
                     placeholder="Search the internet..."
                     autocomplete="off"
                 >
-
                 <button type="submit">Search</button>
-
             </form>
 
             <p class="section-title">Your shortcuts</p>
@@ -77,94 +194,60 @@
         </div>
 
 
-        <!-- VIEW 2: TALK SECTION -->
+        <!-- TALK SECTION -->
 
-        <div id="talkView" class="hidden">
+        <div id="talkView" class="hidden view">
 
             <div class="talk-card">
-
-                <!-- STEP 1: MAIN FEELINGS -->
 
                 <div id="step1Feelings">
 
                     <h2>How are you feeling right now?</h2>
-
-                    <p class="subtitle">
-                        Pick one
-                    </p>
+                    <p class="subtitle">Pick one</p>
 
                     <div class="feeling-grid">
-
                         <button class="feeling-btn" data-feeling="happy">Happy</button>
-
                         <button class="feeling-btn" data-feeling="surprised">Surprised</button>
-
                         <button class="feeling-btn" data-feeling="sad">Sad</button>
-
                         <button class="feeling-btn" data-feeling="disgust">Disgust</button>
-
                         <button class="feeling-btn" data-feeling="angry">Angry</button>
-
                         <button class="feeling-btn" data-feeling="fear">Fear</button>
-
                         <button class="feeling-btn" data-feeling="trust">Trust</button>
-
                         <button class="feeling-btn" data-feeling="anticipation">Anticipation</button>
-
                     </div>
 
                 </div>
 
-
-                <!-- STEP 2: SUB-FEELINGS -->
-
                 <div id="step2SubFeelings" class="hidden">
 
                     <h2 id="subFeelingTitle">More specifically...</h2>
-
-                    <p class="subtitle">
-                        Or just stick with the main one.
-                    </p>
+                    <p class="subtitle">Or just stick with the main one.</p>
 
                     <div class="feeling-grid" id="subFeelingGrid"></div>
 
-                    <button
-    id="stickMainFeelingBtn"
-    class="feeling-btn stick-btn"
->
-    Stick with main feeling
-</button>
+                    <button id="stickMainFeelingBtn" class="feeling-btn stick-btn">
+                        Stick with main feeling
+                    </button>
+
                 </div>
-
-
-                <!-- STEP 3: VENTING -->
 
                 <div id="step3Vent" class="hidden">
 
                     <h2 id="ventPrompt">Why do you feel sad?</h2>
-
-                    <p class="subtitle">
-                        Write whatever you want.
-                    </p>
+                    <p class="subtitle">Write whatever you want.</p>
 
                     <textarea
                         id="ventInput"
                         placeholder="Type what's on your mind..."
                     ></textarea>
 
-                    <button id="sendVentBtn" class="primary-btn">
-                        Send
-                    </button>
+                    <button id="sendVentBtn" class="primary-btn">Send</button>
 
                 </div>
-
-
-                <!-- STEP 4: RESPONSE -->
 
                 <div id="step4Response" class="hidden">
 
                     <h2>I hear you.</h2>
-
                     <p id="comfortReply" class="comfort-box"></p>
 
                     <button id="resetTalkBtn" class="primary-btn">
@@ -172,9 +255,6 @@
                     </button>
 
                 </div>
-
-
-                <!-- BACK BUTTON -->
 
                 <button id="backHomeBtn" class="back-btn">
                     ← Back to Home
@@ -184,6 +264,100 @@
 
         </div>
 
+
+        <!-- INTERESTS PAGE -->
+
+        <div id="interestsView" class="hidden view">
+
+            <div class="talk-card interests-card">
+
+                <h2>Your interests</h2>
+                <p class="subtitle">What do you like(to do)?</p>
+
+                <div id="hobbyList" class="hobby-list"></div>
+
+                <div class="add-hobby">
+                    <input
+                        type="text"
+                        id="hobbyInput"
+                        placeholder="Add a hobby..."
+                        maxlength="40"
+                    >
+
+                    <button id="addHobbyBtn" class="primary-btn">Add</button>
+                </div>
+
+                <p class="subtitle">
+                    You can add or remove topics whenever you want.
+                </p>
+
+                <button id="backFromInterestsBtn" class="back-btn">
+                    ← Back to Home
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- INDIVIDUAL TOPIC PAGE -->
+
+        <div id="topicView" class="hidden view">
+
+            <div class="talk-card topic-card">
+
+                <h2 id="topicTitle">Topic</h2>
+                <p id="topicDate" class="topic-date"></p>
+
+                <div class="topic-layout-control">
+                    <label for="topicLayoutSelect">Choose your format</label>
+
+                    <select id="topicLayoutSelect">
+                        <option value="notes">Notes</option>
+                        <option value="bullets">Bullet Points</option>
+                        <option value="checklist">Checklist</option>
+                    </select>
+                </div>
+
+                <div id="topicEditor" class="topic-editor"></div>
+
+                <button id="saveTopicBtn" class="primary-btn">
+                    Save entry
+                </button>
+
+                <div class="saved-entries-section">
+                    <h3>Saved entries</h3>
+                    <div id="topicEntries"></div>
+                </div>
+
+                <button id="backFromTopicBtn" class="back-btn">
+                    ← Back to Interests
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- DELETE CONFIRMATION POPUP -->
+
+        <div id="deleteConfirm" class="delete-confirm hidden">
+
+            <div class="delete-confirm-box">
+
+                <h2>Are you sure you want to delete?</h2>
+
+                <div class="delete-confirm-buttons">
+                    <button id="cancelDeleteBtn" type="button">No</button>
+                    <button id="confirmDeleteBtn" type="button">Yes</button>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
 
         <p class="footer">"VALENTINO" by 24kGoldn</p>
 

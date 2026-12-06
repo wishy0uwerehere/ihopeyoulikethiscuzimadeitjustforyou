@@ -38,16 +38,27 @@ header {
 }
 
 #themeButton {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   background-color: var(--surface-color);
-  backdrop-filter: blur(8px);
   color: var(--text-main);
+
   border: 1px solid var(--border-color);
   padding: 10px 18px;
   border-radius: 50px;
+
+  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: nowrap;
+
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
   transition: transform 0.15s ease, background-color 0.2s ease;
 }
 
@@ -243,16 +254,22 @@ main {
   }
 }
 
-/* --- 9. DARK THEME OVERRIDES --- */
+/* --- 9. DARK THEME: STEEL BLUE --- */
+
 body.dark {
-  --bg-color: #181a1c;
-  --surface-color: rgba(34, 38, 42, 0.88);
-  --primary: #8fa3b0;
-  --primary-hover: #a7bac7;
-  --accent: #6c7a72;
-  --text-main: #f0f0e8;
-  --text-muted: #a0a8b0;
-  --border-color: rgba(240, 240, 232, 0.12);
+  --bg-color: #171D24;
+
+  --surface-color: rgba(37, 46, 56, 0.92);
+
+  --primary: #71899A;
+  --primary-hover: #8299A8;
+
+  --accent: #899BA5;
+
+  --text-main: #E5E9E9;
+  --text-muted: #A7B7C0;
+
+  --border-color: rgba(229, 233, 233, 0.14);
 }
 
 /* --- 10. VIEW SWITCHING & TALK SECTION --- */
@@ -384,9 +401,55 @@ body.dark #ventInput {
     line-height: 1.5;
 }
 
-/* Subtle button interactions */
+/* --- BUTTON MICRO-ANIMATIONS --- */
+
+button {
+    transition:
+        transform 0.2s ease,
+        background-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
 button:active {
+    transform: scale(0.96);
+}
+
+/* Homepage shortcuts */
+.shortcut {
+    transition:
+        transform 0.22s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.shortcut:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.09);
+}
+
+.shortcut:active {
+    transform: scale(0.96);
+}
+
+/* Feeling buttons */
+.feeling-btn:hover {
+    transform: translateY(-2px);
+}
+
+.feeling-btn:active {
     transform: scale(0.97);
+}
+
+/* Search button */
+.search button:hover {
+    transform: scale(1.04);
+}
+
+/* Theme toggle */
+#themeButton:hover {
+    transform: translateY(-2px);
 }
 
 /* Better dark theme textarea */
@@ -405,4 +468,1416 @@ body.dark #ventInput {
 .stick-btn {
     width: 100%;
     margin-top: 10px;
+}
+
+body.dark .shortcut span {
+    background-color: rgba(113, 137, 154, 0.22);
+}
+
+/* Theme toggle */
+body.dark #themeButton:hover {
+    background-color: #303B46;
+}
+
+/* Smooth theme transitions */
+body,
+button,
+.welcome,
+.search,
+.shortcut,
+.talk-card {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* --- CLICK RIPPLE EFFECT --- */
+
+button {
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(0);
+    animation: ripple-animation 0.55s ease-out;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Subtle button glow */
+button {
+    transition:
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+@media (hover: hover) {
+    button:hover {
+        box-shadow: 0 0 12px rgba(113, 137, 154, 0.22);
+        border-color: rgba(143, 163, 176, 0.45);
+    }
+}
+
+button:focus-visible {
+    outline: 2px solid #8299A8;
+    outline-offset: 3px;
+}
+
+@keyframes viewEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .view {
+        animation: none;
+    }
+}
+
+/* Smooth page transitions */
+.view:not(.hidden) {
+    animation: viewEnter 0.35s ease both;
+}
+
+@keyframes viewEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .view:not(.hidden) {
+        animation: none;
+    }
+}
+
+/* --- IPHONE / MOBILE IMPROVEMENTS --- */
+
+@media (max-width: 600px) {
+
+    body {
+        min-height: 100svh;
+        background-attachment: scroll;
+    }
+
+    header {
+        padding: 14px 16px;
+    }
+
+    main {
+        padding: 24px 16px;
+        justify-content: flex-start;
+    }
+
+    .welcome {
+        padding: 18px 14px;
+        margin-bottom: 26px;
+        border-radius: 18px;
+    }
+
+    .welcome h1 {
+        font-size: clamp(1.45rem, 6vw, 1.8rem);
+        overflow-wrap: anywhere;
+    }
+
+    #date {
+        font-size: 0.8rem;
+    }
+
+    .search {
+        margin-bottom: 30px;
+        padding-left: 14px;
+    }
+
+    #searchInput {
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .search button {
+        padding: 11px 16px;
+    }
+
+    .shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .shortcut {
+        min-height: 115px;
+        padding: 16px 8px;
+        font-size: 0.9rem;
+    }
+
+    .talk-card {
+        padding: 25px 17px;
+        border-radius: 18px;
+    }
+
+    .talk-card h2 {
+        font-size: 1.4rem;
+    }
+
+    .feeling-grid {
+        gap: 10px;
+    }
+
+    .feeling-btn {
+        min-height: 48px;
+        padding: 13px 9px;
+    }
+
+    #ventInput {
+        font-size: 16px;
+    }
+
+    button {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* Reduce unwanted motion on touch devices */
+@media (hover: none) {
+    .shortcut:hover,
+    .feeling-btn:hover,
+    #themeButton:hover {
+        transform: none;
+    }
+}
+
+/* --- MOBILE HOMEPAGE POLISH --- */
+
+@media (max-width: 600px) {
+    header {
+        padding: 10px 16px;
+    }
+
+    main {
+        justify-content: flex-start;
+        padding: 14px 16px 24px;
+    }
+
+    .welcome {
+        margin-top: 4px;
+        margin-bottom: 24px;
+        padding: 16px 14px;
+        border-radius: 18px;
+    }
+
+    .welcome h1 {
+        font-size: clamp(1.45rem, 6vw, 1.8rem);
+        line-height: 1.2;
+    }
+
+    .welcome .subtitle {
+        font-size: 0.9rem;
+        line-height: 1.45;
+    }
+}
+
+/* Theme button layout */
+#themeButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+}
+
+.theme-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+/* Mobile theme button */
+@media (max-width: 600px) {
+    header {
+        padding: 12px 16px;
+    }
+
+    #themeButton {
+        padding: 9px 14px;
+        font-size: 0.82rem;
+    }
+}
+
+.welcome .subtitle {
+    max-width: 460px;
+    margin: 0 auto;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.welcome .subtitle {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* INTERESTS INPUT */
+
+.add-hobby {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.add-hobby input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.add-hobby input:focus {
+    border-color: var(--primary);
+}
+
+.add-hobby input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.add-hobby button {
+    padding: 0 20px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .add-hobby {
+        gap: 8px;
+    }
+
+    .add-hobby input {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .add-hobby button {
+        padding: 0 15px;
+    }
+}
+
+/* FIXED INTERESTS INPUT LAYOUT */
+
+.add-hobby {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    margin: 24px 0;
+}
+
+.add-hobby input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 58px;
+    box-sizing: border-box;
+    padding: 0 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font-size: 16px;
+}
+
+.add-hobby input::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.add-hobby input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.add-hobby button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 100px;
+    height: 58px;
+    padding: 0 24px;
+    box-sizing: border-box;
+    border-radius: 12px;
+}
+
+@media (max-width: 480px) {
+    .add-hobby {
+        gap: 8px;
+    }
+
+    .add-hobby input {
+        font-size: 14px;
+        padding: 0 12px;
+    }
+
+    .add-hobby button {
+        min-width: 75px;
+        padding: 0 14px;
+    }
+}
+
+/* INTERESTS HOBBY TAGS */
+
+.hobby-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.hobby-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 14px 10px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font-size: 16px;
+}
+
+.delete-hobby-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.delete-hobby-btn:hover {
+    background: var(--border-color);
+    color: var(--text-main);
+}
+
+/* =================================
+   INTERESTS TOPIC SYSTEM
+================================= */
+
+.topic-instruction {
+    color: var(--text-muted);
+    margin: 18px 0;
+    font-size: 0.95rem;
+}
+
+.hobby-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    background: rgba(152, 160, 152, 0.18);
+}
+
+.topic-open-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    padding: 9px 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.topic-open-btn:hover {
+    color: var(--primary);
+}
+
+.delete-hobby-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px 9px;
+    border-radius: 50%;
+}
+
+.delete-hobby-btn:hover {
+    background: var(--border-color);
+}
+
+.topic-card {
+    width: 100%;
+    text-align: left;
+}
+
+.topic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.topic-header h2 {
+    overflow-wrap: anywhere;
+}
+
+#topicDate {
+    margin-top: 6px;
+    font-size: 0.9rem;
+}
+
+.edit-topics-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--border-color);
+    background: rgba(152, 160, 152, 0.2);
+    color: var(--text-main);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.topic-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 24px 0;
+}
+
+.layout-label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 9px;
+}
+
+.topic-layout-select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font-size: 1rem;
+    margin-bottom: 18px;
+}
+
+.topic-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.topic-notes-input {
+    width: 100%;
+    min-height: 150px;
+    resize: vertical;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    outline: none;
+}
+
+.topic-notes-input:focus,
+.topic-list-input:focus {
+    border-color: var(--primary);
+}
+
+.topic-list-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.topic-list-input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 1rem;
+    outline: none;
+}
+
+.topic-check-input {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+}
+
+.remove-topic-row {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    padding: 5px 9px;
+    cursor: pointer;
+}
+
+.add-topic-row {
+    align-self: flex-start;
+    border: 1px solid var(--border-color);
+    background: rgba(152, 160, 152, 0.2);
+    color: var(--text-main);
+    border-radius: 20px;
+    padding: 9px 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.saved-entries-section {
+    margin-top: 30px;
+}
+
+.saved-entries-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.saved-topic-entry {
+    background: rgba(152, 160, 152, 0.18);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.saved-entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.saved-entry-date {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.saved-entry-content {
+    color: var(--text-main);
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.saved-entry-list {
+    padding-left: 22px;
+    line-height: 1.7;
+}
+
+.saved-entry-check {
+    list-style: none;
+    padding-left: 0;
+}
+
+.saved-entry-check li {
+    margin: 5px 0;
+}
+
+.saved-entry-delete {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.empty-entries {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding: 10px 0;
+}
+
+body.dark .topic-list-input,
+body.dark .topic-notes-input,
+body.dark .topic-layout-select {
+    background: rgba(20, 22, 24, 0.55);
+    color: var(--text-main);
+}
+
+@media (max-width: 600px) {
+
+    .topic-header {
+        align-items: flex-start;
+    }
+
+    .topic-header h2 {
+        font-size: 1.35rem;
+    }
+
+    .edit-topics-btn {
+        padding: 8px 11px;
+        font-size: 0.8rem;
+    }
+
+    .topic-card {
+        padding: 23px 16px;
+    }
+
+    .topic-notes-input,
+    .topic-list-input,
+    .topic-layout-select {
+        font-size: 16px;
+    }
+}
+
+/* COMPACT RECTANGULAR HOBBY TAGS */
+
+.hobby-item {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 58px;
+
+    padding: 0 16px 0 20px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    background: var(--surface-color);
+    color: var(--text-main);
+    font-size: 16px;
+}
+
+.hobby-item span {
+    overflow-wrap: anywhere;
+}
+
+.hobby-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+/* TRASH CAN BUTTON */
+
+.delete-hobby-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--primary);
+
+    cursor: pointer;
+}
+
+.delete-hobby-btn svg {
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.delete-hobby-btn:hover {
+    background: var(--border-color);
+    color: var(--primary-hover);
+}
+
+/* DELETE CONFIRMATION OVERLAY */
+
+.delete-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(20, 25, 30, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+.delete-modal.hidden {
+    display: none;
+}
+
+.delete-modal-card {
+    width: 100%;
+    max-width: 380px;
+
+    padding: 30px 24px;
+
+    background: var(--surface-color);
+    color: var(--text-main);
+
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+
+    text-align: center;
+}
+
+.delete-modal-card h2 {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.delete-modal-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.delete-modal-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.delete-modal-buttons button {
+    flex: 1;
+    padding: 13px;
+
+    border-radius: 11px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancel-delete-btn {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.confirm-delete-btn {
+    background: var(--primary);
+    color: #f0f0e8;
+    border: 1px solid var(--primary);
+}
+
+.confirm-delete-btn:hover {
+    background: var(--primary-hover);
+}
+
+
+/* =====================================
+   TOPIC PAGE
+===================================== */
+
+#interestsView,
+#topicView {
+    width: 100%;
+    max-width: 540px;
+}
+
+.interests-card,
+.topic-card {
+    width: 100%;
+}
+
+.hobby-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin: 24px 0;
+}
+
+.hobby-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 8px 6px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-color);
+    color: var(--text-main);
+}
+
+.topic-open-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 4px;
+}
+
+.add-hobby {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    margin: 24px 0;
+}
+
+.add-hobby input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 58px;
+    padding: 0 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font-size: 16px;
+}
+
+.add-hobby input::placeholder {
+    color: var(--text-muted);
+}
+
+.add-hobby button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 85px;
+    height: 58px;
+    padding: 0 20px;
+    border-radius: 12px;
+}
+
+@media (max-width: 480px) {
+    .add-hobby {
+        gap: 8px;
+    }
+
+    .add-hobby input {
+        padding: 0 12px;
+        font-size: 14px;
+    }
+
+    .add-hobby button {
+        min-width: 70px;
+        padding: 0 14px;
+    }
+}
+
+
+/* =====================================
+   TRASH CAN BUTTON
+===================================== */
+
+.delete-hobby-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.delete-hobby-btn svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: var(--text-muted);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.delete-hobby-btn:hover {
+    background: var(--border-color);
+}
+
+.delete-hobby-btn:hover svg {
+    stroke: var(--primary-hover);
+}
+
+
+/* =====================================
+   TOPIC TITLE AND DATE
+===================================== */
+
+.topic-date {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 8px 0 24px;
+}
+
+.topic-layout-control {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.topic-layout-control label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#topicLayoutSelect {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font: inherit;
+}
+
+
+/* =====================================
+   TOPIC EDITOR
+===================================== */
+
+.topic-editor {
+    width: 100%;
+    margin: 18px 0;
+}
+
+.topic-notes-input {
+    width: 100%;
+    min-height: 180px;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+}
+
+.topic-notes-input:focus {
+    border-color: var(--primary);
+}
+
+.topic-notes-input::placeholder {
+    color: var(--text-muted);
+}
+
+.add-topic-row {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.topic-list-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.topic-list-input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 16px;
+}
+
+.topic-list-input::placeholder {
+    color: var(--text-muted);
+}
+
+.topic-check-input {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--primary);
+    flex: 0 0 auto;
+}
+
+.remove-topic-row {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 21px;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   SAVED ENTRIES
+===================================== */
+
+.saved-entries-section {
+    margin-top: 35px;
+    text-align: left;
+}
+
+.saved-entries-section h3 {
+    margin-bottom: 16px;
+    color: var(--text-main);
+    font-size: 1.15rem;
+}
+
+.saved-topic-entry {
+    width: 100%;
+    padding: 17px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--surface-color);
+    overflow-wrap: anywhere;
+}
+
+.saved-entry-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.saved-entry-date {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.saved-entry-content {
+    color: var(--text-main);
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.saved-entry-list,
+.saved-entry-check {
+    padding-left: 22px;
+    color: var(--text-main);
+    line-height: 1.8;
+}
+
+.empty-entries {
+    padding: 18px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+
+/* =====================================
+   DELETE CONFIRMATION POPUP
+===================================== */
+
+.delete-confirm {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 25, 30, 0.48);
+}
+
+.delete-confirm.hidden {
+    display: none;
+}
+
+.delete-confirm-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.delete-confirm-box h2 {
+    margin-bottom: 24px;
+    font-size: 1.3rem;
+}
+
+.delete-confirm-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.delete-confirm-buttons button {
+    min-width: 100px;
+    padding: 12px 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-confirm-buttons button:last-child {
+    background: var(--primary);
+    color: #fff;
+    border-color: transparent;
+}
+
+.delete-confirm-buttons button:last-child:hover {
+    background: var(--primary-hover);
+}
+
+
+/* =====================================
+   MOBILE TOPIC PAGE
+===================================== */
+
+@media (max-width: 600px) {
+    .topic-card {
+        padding: 25px 17px;
+    }
+
+    .topic-notes-input {
+        min-height: 160px;
+        font-size: 16px;
+    }
+
+    .topic-list-input {
+        font-size: 16px;
+    }
+
+    .delete-confirm-box {
+        padding: 26px 18px;
+    }
+}
+
+
+/* =====================================
+   PROFILE SETUP AND RECOVERY
+===================================== */
+
+.auth-locked header,
+.auth-locked #homeView,
+.auth-locked #talkView,
+.auth-locked #interestsView,
+.auth-locked #topicView,
+.auth-locked .footer {
+    display: none !important;
+}
+
+#authView {
+    width: 100%;
+    max-width: 540px;
+    margin: auto;
+}
+
+.auth-card {
+    width: 100%;
+    text-align: left;
+}
+
+.auth-card h2 {
+    text-align: center;
+}
+
+.auth-card > .subtitle {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.auth-form label {
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.auth-form input {
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    padding: 0 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    background: var(--surface-color);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+}
+
+.auth-form input:focus {
+    border-color: var(--primary);
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.auth-form input::placeholder {
+    color: var(--text-muted);
+}
+
+.auth-form .primary-btn {
+    margin-top: 12px;
+}
+
+.auth-hint {
+    margin: 8px 0;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.auth-error {
+    color: #b64c4c;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.auth-card .back-btn {
+    display: block;
+    margin: 20px auto 0;
+}
+
+.recovery-code-box {
+    width: 100%;
+    padding: 18px;
+    margin: 20px 0;
+    border: 1px dashed var(--primary);
+    border-radius: 12px;
+    background: rgba(152, 160, 152, 0.15);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.recovery-code-box code {
+    color: var(--text-main);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    word-break: break-all;
+}
+
+#copyRecoveryBtn {
+    margin-bottom: 16px;
+}
+
+#finishSetupBtn {
+    margin-top: 16px;
+}
+
+.auth-locked main {
+    justify-content: center;
+}
+
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 25px 18px;
+    }
+
+    .auth-form input {
+        font-size: 16px;
+    }
+}
+
+#setupPanel h2 {
+  margin-bottom: 6px;
+}
+
+#setupPanel .subtitle {
+  text-align: center;
+  margin-top: 0;
 }
